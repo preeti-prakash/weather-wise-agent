@@ -1,0 +1,7 @@
+# Google Generative AI (Gemini) client
+google-generativeai>=0.3.0
+
+gradio>=3.40.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+typing-extensions>=4.7.1
