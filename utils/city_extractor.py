@@ -1,18 +1,13 @@
 import re
-from typing import Optional
 
 
-def extract_city(user_input: str) -> Optional[str]:
-    """Extract city name from user input"""
-    if not user_input:
-        return None
-
-    m = re.search(
-        r"\b(?:in|for)\s+([A-Za-z][A-Za-z\s\-\']+)", user_input, re.IGNORECASE)
+def extract_city(user_input: str):
+    # Look for city after "in" or "for"
+    m = re.search(r"\b(?:in|for)\s+([A-Za-z\s\-']+)", user_input)
     if m:
         return m.group(1).strip()
-
-    if 1 <= len(user_input.strip().split()) <= 4:
-        return user_input.strip()
-
+    # fallback: any capitalized phrase
+    m2 = re.search(r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+)*)", user_input)
+    if m2:
+        return m2.group(1).strip()
     return None

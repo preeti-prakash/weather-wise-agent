@@ -1,9 +1,10 @@
 import os
 import requests
+from dotenv import load_dotenv
+load_dotenv(override=True)
 
 
 def get_weather(city: str) -> dict:
-    """Fetch current weather from WeatherAPI"""
     api_key = os.getenv("WEATHER_API_KEY")
     if not api_key:
         return {"error": "Weather API key not set"}
